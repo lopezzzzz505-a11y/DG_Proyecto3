@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Profesional y Académico</title>
+    <style>
+        /* Estilos Globales y Tipografía */
+        :root {
+            --primary-color: #1e3a8a; /* Azul institucional */
+            --secondary-color: #0d9488; /* Teal académico */
+            --dark-color: #1f2937; /* Gris oscuro para texto */
+            --light-bg: #f8fafc; /* Fondo claro */
+            --white: #ffffff;
+            --accent-color: #f59e0b; /* Toque dorado/ámbar */
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-color);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        a {
+            text-transform: none;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Barra de Navegación */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--dark-color);
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Sección Hero / Presentación */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            opacity: 0.9;
+        }
+
+        /* Sección de Galería de Imágenes (Proyectos Visuales) */
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: var(--primary-color);
+            margin: 60px 0 40px 0;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        .grid-portfolio {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .portfolio-item {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+        }
+
+        .portfolio-img-container {
+            width: 100%;
+            height: 250px;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .portfolio-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .portfolio-info {
+            padding: 20px;
+        }
+
+        .portfolio-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .portfolio-info p {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* Sección de Descargas (Documentos Académicos) */
+        .downloads-section {
+            background-color: var(--white);
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .grid-downloads {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+        }
+
+        @media (max-width: 500px) {
+            .grid-downloads {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .download-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            background-color: var(--light-bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .download-meta h4 {
+            font-size: 20px;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .download-meta p {
+            font-size: 15px;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            align-self: flex-start;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-btn:hover {
+            background-color: #172554;
+        }
+
+        /* Sección de Contacto */
+        .contact-section {
+            text-align: center;
+            padding: 80px 0;
+            background-color: var(--light-bg);
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-container p {
+            font-size: 16px;
+            color: #475569;
+            margin-bottom: 30px;
+        }
+
+        /* Botón de Contacto usando Imagen del Usuario */
+        .contact-img-link {
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .contact-img-link:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-img-link img {
+            display: block;
+            max-width: 280px;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #1e293b;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado / Navegación -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">PORTAFOLIO ACADÉMICO</div>
+            <nav>
+                <ul>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#publicaciones">Publicaciones</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección de Bienvenida -->
+    <section class="hero">
+        <div class="container">
+            <h1>Innovación Educativa y Desarrollo Académico</h1>
+            <p>Espacio profesional dedicado a la investigación pedagógica, la inclusión educativa y la estructuración metodológica de la enseñanza superior.</p>
+        </div>
+    </section>
+
+    <!-- Sección de Galería de Imágenes (Proyectos) -->
+    <section id="proyectos" class="container">
+        <h2 class="section-title">Galería de Proyectos e Investigaciones</h2>
+        <div class="grid-portfolio">
+            
+            <!-- Item 1 -->
+            <div class="portfolio-item">
+                <div class="portfolio-img-container">
+                    <img src="1.jpg" alt="Proyecto 1 - Portada Académica">
+                </div>
+                <div class="portfolio-info">
+                    <h3>Evidencia de Proyecto I</h3>
+                    <p>Desarrollo analítico de estrategias aplicadas al contexto educativo y guías de titulación institucional.</p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="portfolio-item">
+                <div class="portfolio-img-container">
+                    <img src="2.jpg" alt="Proyecto 2">
+                </div>
+                <div class="portfolio-info">
+                    <h3>Evidencia de Proyecto II</h3>
+                    <p>Investigación de campo enfocada en competencias docentes y marcos metodológicos estructurados.</p>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="portfolio-item">
+                <div class="portfolio-img-container">
+                    <img src="3.jpg" alt="Proyecto 3">
+                </div>
+                <div class="portfolio-info">
+                    <h3>Evidencia de Proyecto III</h3>
+                    <p>Planificación de procesos educativos con enfoque inclusivo y desarrollo de salud comunitaria.</p>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="portfolio-item">
+                <div class="portfolio-img-container">
+                    <img src="4.jpg" alt="Proyecto 4">
+                </div>
+                <div class="portfolio-info">
+                    <h3>Evidencia de Proyecto IV</h3>
+                    <p>Sistematización de la práctica docente en la educación superior y media superior.</p>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="portfolio-item">
+                <div class="portfolio-img-container">
+                    <img src="5.jpg" alt="Proyecto 5">
+                </div>
+                <div class="portfolio-info">
+                    <h3>Evidencia de Proyecto V</h3>
+                    <p>Análisis de resultados de investigación cualitativa y cuantitativa orientada al bienestar escolar.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sección de Descarga de Documentos Académicos -->
+    <section id="publicaciones" class="downloads-section">
+        <div class="container">
+            <h2 class="section-title">Documentos y Publicaciones Descargables</h2>
+            <div class="grid-downloads">
+                
+                <!-- Documento 1 -->
+                <div class="download-card">
+                    <div class="download-meta">
+                        <h4>Educación Inclusiva y Salud</h4>
+                        <p>Resultados de investigación científica en torno a las barreras del aprendizaje, competencias docentes para una pedagogía inclusiva y el bienestar físico y mental en el entorno escolar. Una colaboración interinstitucional de rigor metodológico.</p>
+                    </div>
+                    <a href="Proyecto1.pdf" download="Proyecto1.pdf" class="download-btn">
+                        <span>📥</span> Descargar Proyecto 1 (PDF)
+                    </a>
+                </div>
+
+                <!-- Documento 2 -->
+                <div class="download-card">
+                    <div class="download-meta">
+                        <h4>Guía Institucional de Formato Académico</h4>
+                        <p>Manual oficial para el formato, orden y estructuración de escritos académicos y documentos con fines de titulación. Incluye lineamientos formales de presentación, citas y referencias bibliográficas para la transformación educativa.</p>
+                    </div>
+                    <a href="Proyecto2.pdf" download="Proyecto2.pdf" class="download-btn">
+                        <span>📥</span> Descargar Proyecto 2 (PDF)
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="contact-section">
+        <div class="container contact-container">
+            <h2 class="section-title">¿Deseas ponerte en contacto?</h2>
+            <p>Si tienes alguna duda, propuesta de colaboración de investigación o requieres asesoría académica, haz clic en el botón de abajo para acceder directamente al formulario de atención.</p>
+            
+            <!-- Enlace con la imagen del botón de contacto del usuario -->
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScl8OUUXp9Rzl-dVBScmao6GsLekLvbZzm3HDizjKUlZ10ZNQ/viewform?usp=header" target="_blank" class="contact-img-link" title="Ir al Formulario de Contacto">
+                <img src="Contacto.jpg" alt="Botón de Contacto - Formulario">
+            </a>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Portafolio Profesional Académico. Todos los derechos reservados.</p>
+            <p>Diseño web optimizado para la presentación de proyectos, materiales gráficos y descargas de producción científica.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
